@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Analytics &amp; Performance Insights | GOAL_ENGINE_v1.0</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Fira+Code:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4fccf8",
+                        "neon-green": "#39ff14",
+                        "neon-purple": "#bc13fe",
+                        "background-dark": "#121212",
+                        "surface-dark": "#1a1a1c",
+                        "border-dark": "#2a2a2d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Fira Code", "monospace"]
+                    },
+                    boxShadow: {
+                        'glow-cyan': '0 0 15px rgba(79, 204, 248, 0.4)',
+                        'glow-green': '0 0 15px rgba(57, 255, 20, 0.3)',
+                        'glow-purple': '0 0 15px rgba(188, 19, 254, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-dark text-slate-100 font-display antialiased;
+            }
+        }
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(79, 204, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 204, 248, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .neon-border-cyan { border: 1px solid rgba(79, 204, 248, 0.5); box-shadow: inset 0 0 10px rgba(79, 204, 248, 0.1), 0 0 10px rgba(79, 204, 248, 0.1); }
+        .neon-border-green { border: 1px solid rgba(57, 255, 20, 0.5); box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.1), 0 0 10px rgba(57, 255, 20, 0.1); }
+        .neon-border-purple { border: 1px solid rgba(188, 19, 254, 0.5); box-shadow: inset 0 0 10px rgba(188, 19, 254, 0.1), 0 0 10px rgba(188, 19, 254, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen">
+<header class="flex items-center justify-between border-b border-border-dark bg-background-dark/90 backdrop-blur-md px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 flex items-center justify-center bg-primary/10 rounded border border-primary/30 shadow-glow-cyan">
+<span class="material-symbols-outlined text-xl">query_stats</span>
+</div>
+<h2 class="text-slate-100 text-lg font-bold tracking-widest uppercase font-mono">NEON_ANALYTICS_v2.4</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary text-xs font-bold tracking-widest uppercase transition-colors" href="#">System_Map</a>
+<a class="text-primary text-xs font-bold tracking-widest uppercase" href="#">Insights</a>
+<a class="text-slate-400 hover:text-primary text-xs font-bold tracking-widest uppercase transition-colors" href="#">Node_Logs</a>
+<a class="text-slate-400 hover:text-primary text-xs font-bold tracking-widest uppercase transition-colors" href="#">Wallet</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-dark border border-border-dark rounded px-3 py-1 font-mono text-[10px] text-primary">
+<span class="size-1.5 rounded-full bg-primary animate-pulse"></span>
+                NETWORK_ONLINE: 44.2ms
+            </div>
+<div class="h-8 w-8 rounded border border-primary/40 p-0.5">
+<img alt="Profile" class="rounded h-full w-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB78CDiK0_mMdF0IUDXyhHf049XxyeuQ3rE_OKhX9wbEiRQjvlTvXJIzoSbO5rZeq49q8yktexKDY6cX-qee3LDauQIRFniPmTJYzk1LPaBw3VoMDLWfnqvUB2t8DYdc5L-n5jk9X2mNkbP3mfQGbcSjQ_ekmhPThx4gJXOmPpGIxPRb9Ftepw-o_yNdsHQB7FmcJsJgLBBB1hsFrkPBeBY23dJGjTUQHFOFMmcDjcjmCpXkddOswpeI5QE0Lnl9-tCs3NgCLDmlXwF"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1600px] mx-auto p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-dark neon-border-cyan p-6 rounded-xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Productivity Index</h3>
+<span class="material-symbols-outlined text-primary text-sm">speed</span>
+</div>
+<div class="flex items-center justify-center py-4">
+<div class="relative size-32 flex items-center justify-center">
+<svg class="size-full -rotate-90 transform" viewBox="0 0 100 100">
+<circle class="text-slate-800" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-mono font-bold text-primary">75.4</span>
+<span class="text-[8px] text-slate-500 font-mono">INDEX_SCORE</span>
+</div>
+</div>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-mono text-primary/80 uppercase tracking-tighter">Stability: OPTIMIZED</p>
+</div>
+</div>
+<div class="bg-surface-dark neon-border-green p-6 rounded-xl relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Goal Velocity</h3>
+<span class="material-symbols-outlined text-neon-green text-sm">trending_up</span>
+</div>
+<div class="h-24 flex items-end gap-1 mb-4">
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[40%]"></div>
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[60%]"></div>
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[30%]"></div>
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[80%]"></div>
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[50%]"></div>
+<div class="flex-1 bg-neon-green/20 border-t-2 border-neon-green h-[95%] shadow-glow-green"></div>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-3xl font-mono font-bold text-neon-green">14.2<span class="text-sm">x</span></span>
+<span class="text-[10px] font-mono text-emerald-400">+2.1% PREV_PERIOD</span>
+</div>
+</div>
+<div class="bg-surface-dark neon-border-purple p-6 rounded-xl relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Resource Utilization</h3>
+<span class="material-symbols-outlined text-neon-purple text-sm">waves</span>
+</div>
+<div class="h-24 flex items-center justify-center relative">
+<svg class="w-full h-16" viewBox="0 0 200 60">
+<path class="opacity-30" d="M0 30 Q 10 0, 20 30 T 40 30 T 60 30 T 80 30 T 100 30 T 120 30 T 140 30 T 160 30 T 180 30 T 200 30" fill="none" stroke="#bc13fe" stroke-width="2"></path>
+<path class="shadow-glow-purple" d="M0 30 L 20 30 L 30 10 L 40 50 L 50 30 L 120 30 L 130 0 L 140 60 L 150 30 L 200 30" fill="none" stroke="#bc13fe" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex justify-between items-baseline mt-4">
+<span class="text-3xl font-mono font-bold text-neon-purple">88.9<span class="text-sm">%</span></span>
+<span class="text-[10px] font-mono text-slate-500 uppercase">LOAD_BALANCED</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-8 bg-surface-dark border border-border-dark rounded-xl p-6 cyber-grid relative min-h-[400px]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-lg font-bold text-slate-100 uppercase tracking-wider">Performance Over Time</h3>
+<p class="text-xs text-slate-500 font-mono">METRIC_STREAM: 0xFD22_SYSTEM_LOAD</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary shadow-glow-cyan"></span>
+<span class="text-[10px] font-mono text-slate-400 uppercase">System_A</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-neon-purple shadow-glow-purple"></span>
+<span class="text-[10px] font-mono text-slate-400 uppercase">System_B</span>
+</div>
+</div>
+</div>
+<div class="relative h-64 w-full border-l border-b border-slate-800">
+<svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 200">
+<polyline class="drop-shadow-[0_0_8px_rgba(79,204,248,0.8)]" fill="none" points="0,150 100,120 200,160 300,80 400,100 500,40 600,60 700,20 800,50 900,10 1000,30" stroke="#4fccf8" stroke-width="3"></polyline>
+<polyline class="opacity-60" fill="none" points="0,180 100,170 200,140 300,150 400,130 500,110 600,130 700,100 800,110 900,80 1000,90" stroke="#bc13fe" stroke-width="2"></polyline>
+</svg>
+<div class="absolute -left-8 inset-y-0 flex flex-col justify-between text-[10px] font-mono text-slate-600">
+<span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-mono text-slate-600 px-2">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+<div class="absolute bottom-6 right-6">
+<button class="bg-primary/10 border border-primary/30 text-primary px-4 py-2 rounded text-[10px] font-bold tracking-widest hover:bg-primary hover:text-black transition-all shadow-glow-cyan active:scale-95">
+                        EXTRACT_DATA_LOGS
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-4 bg-surface-dark border border-border-dark rounded-xl p-6">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Top Contributors</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group">
+<img alt="Contributor" class="size-10 rounded-lg border border-primary/30 grayscale group-hover:grayscale-0 transition-all object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP1u-5Rrx5DPCL2nRQ8R5QvpbpFomIXlHKjmErH5z4qAcSRRTTKQtI5fn6q8JKO_-JxMReOCdTMSCiTS82uFosSGTwQI0aThFSx9xhGAByv5tLovGkekUH5fIeSdju9IaWbJOkl0jOUbQ-xWgGekYyvMSe3zqRApdbCj8UrDMphaDWfWOBq3r_zprcdkiu9MKBKMoIsS75-EeE7V92B1HnlRtZMz-xX-MeV60OYk-2haI3yUn9RzY0QpMSA8gNFPt-e-o8Ubf4BCZG"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-slate-200">Alex_Chen.sh</span>
+<span class="text-[10px] font-mono text-primary">4,290 XP</span>
+</div>
+<div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] shadow-glow-cyan"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<img alt="Contributor" class="size-10 rounded-lg border border-border-dark grayscale group-hover:grayscale-0 transition-all object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvJ-r009-_qsv3qWROq1tuqQCBQSwIjGUiIj0fUhwLymAOTubv2Wlcc9FidleM0a0Fsaxb9nTspMQXK_aV2FZ13DyXcYS7rYXF__lWq-e4HMsLnngZJYaMowbPfOaD1_2mtpspwZx1A3h4DEOZCK6gOCoefllBUBtjcvoG3uZN1Kx6C6MaoonQ0szNpRuVt5PX9hBqcwPtg3_nxabqv-xmQLB9d9RLO4AGFCo4sWPEh3-HqCcziAyshgHdFksdM9b6titfzP3QnWSQ"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-slate-200">M_Vazquez.js</span>
+<span class="text-[10px] font-mono text-slate-400">3,120 XP</span>
+</div>
+<div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 w-[74%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<img alt="Contributor" class="size-10 rounded-lg border border-border-dark grayscale group-hover:grayscale-0 transition-all object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt9YHTjOv7qOiMyaiWBEgjzuWVoyssO9ow4zsCYKPqZJFTIzAiEnYcL8_IM9uXrGbU9-81Mrrmz2LgMh8_Ko-cDNRIokUISZvEGe-NM7rPR20Z9SXDK506jghoBvzBDo2dDWev2r3bf1VS4alBk7Q22uCNdcPWe1RBCZQ7izMs0Tybi85FWXRkdxcxgzEVyZ5TqQFdbZ5oWjdBZ73T0Hopazb6MFufN2TLVaRWpMwoTsbKiy1asNMHuJQefy5g1ntBrxhY1hiY3qlI"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-slate-200">Sarah_L.py</span>
+<span class="text-[10px] font-mono text-slate-400">2,840 XP</span>
+</div>
+<div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 w-[65%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<img alt="Contributor" class="size-10 rounded-lg border border-border-dark grayscale group-hover:grayscale-0 transition-all object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs3CTIiXv4QT0zgcdIR4seMt5yIr6XKpRCfMwKWCWbNWa5-Q3bq36mP4r1Rm8LhRem-N6Gt7nZ3IhMCSRVW2ZDyJmSahbBme8teBc3QJnMpdw6puFPeJOGs3YuhBT81SLi5V5cW8cDq9XyzPMRgzQzzXqPlhFUMg6l_n_RCFMQiR5dkMOuyJ1cb7OUkD8u5APktnP3P8dDML3HZcsWxO3TmymxL5rV5X4wM7xo1r_HHlaO1iUT3rdPrK3HiKV23y3JBmDPoVgiRqsQ"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-slate-200">Elena_R.rs</span>
+<span class="text-[10px] font-mono text-slate-400">1,990 XP</span>
+</div>
+<div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 w-[42%]"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border border-border-dark hover:border-primary/50 text-slate-500 hover:text-primary transition-all rounded font-mono text-[10px] uppercase tracking-widest">
+                    View_Full_Roster.sys
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex flex-col md:flex-row items-center gap-8">
+<div class="w-full md:w-1/2">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Status Distribution</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between font-mono text-[10px]">
+<span class="text-primary flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-primary"></span> ACTIVE_NODES
+                            </span>
+<span class="text-slate-200">42%</span>
+</div>
+<div class="flex items-center justify-between font-mono text-[10px]">
+<span class="text-neon-green flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-neon-green"></span> COMPLETED
+                            </span>
+<span class="text-slate-200">38%</span>
+</div>
+<div class="flex items-center justify-between font-mono text-[10px]">
+<span class="text-neon-purple flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-neon-purple"></span> PENDING
+                            </span>
+<span class="text-slate-200">15%</span>
+</div>
+<div class="flex items-center justify-between font-mono text-[10px]">
+<span class="text-rose-500 flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-rose-500"></span> OFFLINE
+                            </span>
+<span class="text-slate-200">5%</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 flex items-center justify-center">
+<div class="relative size-40">
+<svg class="size-full" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#4fccf8" stroke-dasharray="100 151.2" stroke-dashoffset="0" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#39ff14" stroke-dasharray="80 171.2" stroke-dashoffset="-100" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#bc13fe" stroke-dasharray="40 211.2" stroke-dashoffset="-180" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f43f5e" stroke-dasharray="31.2 220" stroke-dashoffset="-220" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-xs font-mono text-slate-500">TOTAL</span>
+<span class="text-xl font-bold font-mono">1.2k</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Network Activity Map</h3>
+<div class="flex items-center gap-1 font-mono text-[8px] text-slate-500">
+                        LOW <span class="size-2 bg-slate-800"></span><span class="size-2 bg-primary/30"></span><span class="size-2 bg-primary/60"></span><span class="size-2 bg-primary shadow-glow-cyan"></span> HIGH
+                    </div>
+</div>
+<div class="grid grid-cols-12 gap-1.5 h-32">
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-80 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-30 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-60 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-90 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-70 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-30 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-80 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-50 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-90 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-60 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-30 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-100 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-30 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-60 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-90 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-80 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-50 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-60 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-90 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-80 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-50 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-10 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-30 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-100 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-40 rounded-sm"></div>
+<div class="bg-primary shadow-glow-cyan opacity-20 rounded-sm"></div>
+</div>
+<div class="mt-4 flex justify-between text-[8px] font-mono text-slate-600">
+<span>UTC_00:00</span><span>UTC_06:00</span><span>UTC_12:00</span><span>UTC_18:00</span>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-border-dark bg-background-dark/95 p-4 mt-8">
+<div class="max-w-[1600px] mx-auto flex flex-wrap justify-between items-center gap-4">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="size-2 bg-primary rounded-full animate-pulse shadow-glow-cyan"></span>
+<span class="text-[10px] font-mono text-slate-400">DATABASE_SYNC: SUCCESS</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 bg-emerald-500 rounded-full"></span>
+<span class="text-[10px] font-mono text-slate-400">CLUSTER_HEALTH: 99.9%</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-mono text-slate-600">
+<span class="hover:text-primary cursor-pointer transition-colors">v2.4.12_FINAL</span>
+<span class="hover:text-primary cursor-pointer transition-colors">DEBUG_MODE_OFF</span>
+<span class="text-primary/50">© 2024 NEON_ANALYTICS</span>
+</div>
+</div>
+</footer>
+
+</body></html>
